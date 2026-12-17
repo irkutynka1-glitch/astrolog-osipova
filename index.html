@@ -343,6 +343,17 @@ section{padding:6rem 0;}
   object-fit:cover;
   object-position:center top;
 }
+/* Keep the original About photo and its background; remove the heavy edge effects. */
+#about .about-photo-wrap .photo-frame::before,
+#about .about-photo-wrap .photo-frame::after{
+  content:none;
+}
+#about .about-photo-wrap .photo-frame img{
+  -webkit-mask-image:none;
+  mask-image:none;
+  filter:brightness(0.97) contrast(0.99) saturate(0.97);
+  box-shadow:0 0 0 1px rgba(201,168,76,.14), 0 8px 24px rgba(0,0,0,.24);
+}
 .about-text p{
   font-size:1.08rem;font-weight:300;line-height:2;color:var(--dim);margin-bottom:1.2rem;
 }
@@ -539,6 +550,34 @@ footer{
 }
 
 @keyframes riseIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* Hero asset and disclosures, scoped to the updated sections. */
+.hero-zodiac-frame{max-width:100%;margin-inline:auto;}
+.hero-zodiac-frame img{display:block;width:min(410px,100%);height:auto;object-fit:contain;}
+#services .svc-group{margin-top:2.5rem;}
+#services .svc-group + .svc-group{margin-top:3rem;}
+#services .svc-group-title{margin-bottom:1.2rem;color:var(--gold-b);font-size:clamp(1.45rem,3vw,2rem);font-weight:500;line-height:1.2;}
+#services .services-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;}
+#services .svc-card{display:block;padding:0;min-width:0;}
+#services .svc-card:hover{transform:none;}
+#services .svc-summary{min-height:15rem;display:flex;flex-direction:column;list-style:none;padding:2.5rem 2rem;cursor:pointer;}
+#services .svc-summary::-webkit-details-marker{display:none;}
+#services .svc-summary:focus-visible{outline:2px solid var(--gold-b);outline-offset:-5px;border-radius:16px;}
+#services .svc-tag{color:var(--dim);}
+#services .svc-price{padding-top:.6rem;white-space:nowrap;}
+#services .svc-more{display:flex;align-items:center;gap:.55rem;width:fit-content;margin-top:.7rem;color:var(--gold-b);font-size:1rem;}
+#services .svc-more-open{display:none;}
+#services [open] .svc-more-open{display:inline;}
+#services [open] .svc-more-closed{display:none;}
+#services [open] .svc-chevron{transform:rotate(180deg);}
+#services .svc-content{margin:0 2rem;padding:1.25rem 0;border-top:1px solid rgba(201,168,76,.22);}
+#services .svc-content > :last-child{margin-bottom:0;}
+@media(max-width:900px){
+  .hero-zodiac-frame img{width:min(340px,76vw);}
+  #services .services-grid{grid-template-columns:minmax(0,1fr);gap:1rem;}
+  #services .svc-summary{min-height:0;padding:1.6rem;}
+  #services .svc-content{margin-inline:1.6rem;}
+}
 </style>
 </head>
 <body>
@@ -595,8 +634,8 @@ footer{
       </div>
     </div>
     <div class="hero-photo" id="hero-photo">
-      <div class="photo-frame">
-        <img src="photo2.png" alt="Светлана Осипова — астролог Джйотиш">
+      <div class="hero-zodiac-frame">
+        <img src="osipova_hero_zodiac.png" width="1122" height="1402" alt="Светлана Осипова — астролог Джйотиш">
       </div>
     </div>
   </div>
@@ -664,45 +703,130 @@ footer{
       <div class="sec-label">Мои решения для ваших ситуаций</div>
       <h2 class="sec-title">Услуги и консультации</h2>
     </div>
-    <div class="services-grid reveal">
-      <div class="svc-card">
-        <div class="svc-num">01</div>
-        <div class="svc-name">«Найти свой путь»</div>
-        <div class="svc-tag">Персональная консультация</div>
-        <div class="svc-desc">Для вас, если стоите на перепутье или хотите улучшить конкретную сферу жизни.</div>
+    <div class="svc-group">
+      <h3 class="svc-group-title">Астрологические консультации</h3>
+      <div class="services-grid">
+        <details class="svc-card">
+          <summary class="svc-summary" aria-label="«Найти свой путь», 5 000 ₽: подробнее">
+            <span class="svc-num">01</span>
+            <span class="svc-name">«Найти свой путь»</span>
+            <span class="svc-tag">Персональная консультация</span>
+            <span class="svc-price">5 000 ₽</span>
+            <span class="svc-more" aria-hidden="true"><span class="svc-more-closed">Подробнее</span><span class="svc-more-open">Свернуть</span><span class="svc-chevron">⌄</span></span>
+          </summary>
+          <div class="svc-content">
+            <div class="svc-desc">Для вас, если стоите на перепутье или хотите улучшить конкретную сферу жизни.</div>
         <ul class="svc-list">
           <li>Ваши уникальные таланты и предназначение</li>
           <li>Потенциал в финансах и карьере</li>
           <li>Сценарии в семье и отношениях</li>
           <li>Живая беседа онлайн/очно или аудиозапись</li>
         </ul>
-        <div class="svc-price">3 000 ₽</div>
-      </div>
-      <div class="svc-card">
-        <div class="svc-num">02</div>
-        <div class="svc-name">«Ключ к сердцу вашего ребёнка»</div>
-        <div class="svc-tag">Детский гороскоп</div>
-        <div class="svc-desc">Для мудрых родителей, которые хотят не воспитывать, а раскрывать потенциал ребёнка.</div>
+          </div>
+        </details>
+        <details class="svc-card">
+          <summary class="svc-summary" aria-label="«Ключ к сердцу вашего ребёнка», 5 000 ₽: подробнее">
+            <span class="svc-num">02</span>
+            <span class="svc-name">«Ключ к сердцу вашего ребёнка»</span>
+            <span class="svc-tag">Детский гороскоп</span>
+            <span class="svc-price">5 000 ₽</span>
+            <span class="svc-more" aria-hidden="true"><span class="svc-more-closed">Подробнее</span><span class="svc-more-open">Свернуть</span><span class="svc-chevron">⌄</span></span>
+          </summary>
+          <div class="svc-content">
+            <div class="svc-desc">Для мудрых родителей, которые хотят не воспитывать, а раскрывать потенциал ребёнка.</div>
         <ul class="svc-list">
           <li>Истинные таланты и природные склонности</li>
           <li>Как ребёнок видит вас и мир</li>
           <li>Подходящий стиль воспитания</li>
-          <li>Красивый печатный гороскоп-путеводитель</li>
+          <li>Индивидуальный разбор натальной карты ребёнка и рекомендации родителям</li>
         </ul>
-        <div class="svc-price">5 000 ₽</div>
-      </div>
-      <div class="svc-card">
-        <div class="svc-num">03</div>
-        <div class="svc-name">«Уверенность в завтрашнем дне»</div>
-        <div class="svc-tag">Годовой прогноз</div>
-        <div class="svc-desc">Чтобы встречать перемены во всеоружии, а не бояться их.</div>
+          </div>
+        </details>
+        <details class="svc-card">
+          <summary class="svc-summary" aria-label="«Уверенность в завтрашнем дне», 5 000 ₽: подробнее">
+            <span class="svc-num">03</span>
+            <span class="svc-name">«Уверенность в завтрашнем дне»</span>
+            <span class="svc-tag">Годовой прогноз</span>
+            <span class="svc-price">5 000 ₽</span>
+            <span class="svc-more" aria-hidden="true"><span class="svc-more-closed">Подробнее</span><span class="svc-more-open">Свернуть</span><span class="svc-chevron">⌄</span></span>
+          </summary>
+          <div class="svc-content">
+            <div class="svc-desc">Чтобы встречать перемены во всеоружии, а не бояться их.</div>
         <ul class="svc-list">
           <li>Ключевые события и тенденции года</li>
           <li>Лучшие периоды для стартов и инвестиций</li>
           <li>Время для осторожности и отдыха</li>
-          <li>Понятный план на год в печатном формате</li>
+          <li>Индивидуальные рекомендации по планированию предстоящего года</li>
         </ul>
-        <div class="svc-price">5 000 ₽</div>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="svc-group">
+      <h3 class="svc-group-title">Подарочные астрологические журналы</h3>
+      <div class="services-grid">
+        <details class="svc-card">
+          <summary class="svc-summary" aria-label="Подарочный журнал «Личный Астропутеводитель», 16 900 ₽: подробнее">
+            <span class="svc-num">04</span>
+            <span class="svc-name">Подарочный журнал «Личный Астропутеводитель»</span>
+            <span class="svc-price">16 900 ₽</span>
+            <span class="svc-more" aria-hidden="true"><span class="svc-more-closed">Подробнее</span><span class="svc-more-open">Свернуть</span><span class="svc-chevron">⌄</span></span>
+          </summary>
+          <div class="svc-content">
+            <p class="svc-desc">Подробный разбор вашей натальной карты по Джйотиш в формате журнала с индивидуальным художественным оформлением.</p>
+            <p class="svc-desc"><strong>Что входит</strong></p>
+            <ul class="svc-list">
+              <li>Особенности личности и характера, сильные стороны и таланты.</li>
+              <li>Предназначение, жизненные и кармические задачи.</li>
+              <li>Личная жизнь, отношения и семья.</li>
+              <li>Профессиональная реализация и финансовый потенциал.</li>
+              <li>Индивидуальные рекомендации астролога.</li>
+              <li>Персональная обложка и тематическое художественное оформление.</li>
+            </ul>
+            <p class="svc-desc"><strong>Формат.</strong> Вы получите электронный журнал с персональной обложкой и индивидуальным художественным оформлением. PDF-макет подготовлен для печати в типографии. <strong>Печать, переплёт и доставка не входят в стоимость.</strong></p>
+          </div>
+        </details>
+        <details class="svc-card">
+          <summary class="svc-summary" aria-label="Подарочный журнал «Годовой Астропутеводитель», 11 000 ₽: подробнее">
+            <span class="svc-num">05</span>
+            <span class="svc-name">Подарочный журнал «Годовой Астропутеводитель»</span>
+            <span class="svc-price">11 000 ₽</span>
+            <span class="svc-more" aria-hidden="true"><span class="svc-more-closed">Подробнее</span><span class="svc-more-open">Свернуть</span><span class="svc-chevron">⌄</span></span>
+          </summary>
+          <div class="svc-content">
+            <p class="svc-desc">Индивидуальный астрологический прогноз на год в формате подарочного журнала.</p>
+            <p class="svc-desc"><strong>Что входит</strong></p>
+            <ul class="svc-list">
+              <li>Основные тенденции предстоящего года.</li>
+              <li>Работа, финансы, отношения и другие значимые сферы жизни.</li>
+              <li>Благоприятные периоды и периоды, требующие повышенного внимания.</li>
+              <li>Рекомендации по планированию важных дел и решений.</li>
+              <li>Персональное подарочное оформление журнала.</li>
+            </ul>
+            <p class="svc-desc"><strong>Формат.</strong> Вы получите электронный журнал с персональной обложкой и индивидуальным художественным оформлением. PDF-макет подготовлен для печати в типографии. <strong>Печать, переплёт и доставка не входят в стоимость.</strong></p>
+          </div>
+        </details>
+        <details class="svc-card">
+          <summary class="svc-summary" aria-label="Подарочный журнал «Детская натальная карта», 11 000 ₽: подробнее">
+            <span class="svc-num">06</span>
+            <span class="svc-name">Подарочный журнал «Детская натальная карта»</span>
+            <span class="svc-price">11 000 ₽</span>
+            <span class="svc-more" aria-hidden="true"><span class="svc-more-closed">Подробнее</span><span class="svc-more-open">Свернуть</span><span class="svc-chevron">⌄</span></span>
+          </summary>
+          <div class="svc-content">
+            <p class="svc-desc">Индивидуальный разбор натальной карты ребёнка в формате памятного журнала для семьи.</p>
+            <p class="svc-desc"><strong>Что входит</strong></p>
+            <ul class="svc-list">
+              <li>Особенности характера и темперамента ребёнка.</li>
+              <li>Природные способности, интересы и таланты.</li>
+              <li>Сильные стороны и направления развития.</li>
+              <li>Особенности эмоционального восприятия и взаимодействия с окружающими.</li>
+              <li>Рекомендации родителям: как поддержать ребёнка и помочь ему раскрыть свои способности.</li>
+              <li>Персональное художественное оформление.</li>
+            </ul>
+            <p class="svc-desc"><strong>Формат.</strong> Вы получите электронный журнал с персональной обложкой и индивидуальным художественным оформлением. PDF-макет подготовлен для печати в типографии. <strong>Печать, переплёт и доставка не входят в стоимость.</strong></p>
+          </div>
+        </details>
       </div>
     </div>
   </div>
